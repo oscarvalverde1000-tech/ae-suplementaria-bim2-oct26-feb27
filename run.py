@@ -27,15 +27,20 @@ def mostrar_canchas():
 def reservar_cancha():
   nombre = obtener_nombre()
   apellido= input("ingrese apellido: "). strip()
+  
   while not apellido: 
     print("El apellido no puede estar vacio.")
     apellido = input("ingrese apellido: ").srtip()
-    mostrar_canchas()
-    opcion = input("selecciona una cancha: ")
-    if opcion not in ["1", "2", "3", "4"]:
+    
+  mostrar_canchas()
+  opcion = input("selecciona una cancha: ")
+  
+  if opcion not in ["1", "2", "3", "4"]:
       print("opcion no valida.")
       return
+    
     indice = int(opcion) - 1
+
     if horarios_disponibles[indice] > 0:
       reserva = {
         "nombre": nombre,
